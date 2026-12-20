@@ -1,282 +1,74 @@
-# ✍️ Blogify – A Modern Blogging Platform
+# Blogify
 
-A full-stack blogging platform where users can create, publish, edit, and share their stories while exploring content from a community of writers.
+Blogify lets writers publish illustrated posts and readers find articles, profiles and discussions.
 
-Blogify provides a clean and responsive reading and writing experience with user authentication, personalized profiles, interactive comments, and an organized blog feed.
+[Live site](https://abdurrah0006.github.io/blogify/) · [Render API health](https://blogify-api-bxmx.onrender.com/api/health) · [Case study](https://abdurrah0006.github.io/#/projects/blogify)
 
-### 🏠 Homepage
-![Homepage](./image/Blogify.png)
+![Blogify preview](screenshots/cover.webp)
 
----
+## What it does
 
-## ✨ Features
+Search and pagination narrow the feed. Article pages connect the post to its author and comments, and writers can revisit their own posts.
 
-### 🔐 Authentication & Authorization
-- User Registration & Login
-- JWT-based authentication
-- Secure password handling
-- Protected routes
-- User-specific permissions
-- Logout functionality
+- Post editor
+- Search
+- Pagination
+- Comments
+- Author profiles
+- Image uploads
 
-### 👤 User Profiles
-- Personalized user profiles
-- Profile information (Username, Email, Bio)
-- Profile avatar display
-- View personal blog posts
-- Manage published content
-- Access posts directly from profile
+## Technology
 
-### 📝 Blog Management
-- Create and publish blog posts
-- Edit existing posts
-- Delete blog posts
-- Add post titles and subtitles
-- Upload or provide cover images
-- Add image descriptions
-- Organize posts using categories and tags
-- Save and manage blog content
+`React` · `Vite` · `Node.js` · `Express` · `MongoDB` · `Multer`
 
-### 📰 Blog Feed & Discovery
-- Dynamic homepage displaying published blogs
-- Responsive grid-based blog layout
-- Blog cover image previews
-- Post title and content excerpts
-- Author information and profile avatars
-- Publication dates
-- Search functionality
-- Category-based filtering
-- Pagination for browsing posts
+React uses an Axios client for the Express API. MongoDB holds post metadata and Multer accepts uploaded media.
 
-### 📖 Individual Blog Pages
-- Dedicated page for each blog post
-- Full article content
-- Featured cover image
-- Author information
-- Publication date
-- Tags and categories
-- Edit and delete options for post owners
+## Run locally
 
-### 💬 Comments System
-- Add comments to blog posts
-- Dynamically display comments
-- Delete your own comments
-- Display commenter information and avatars
-- Integrated comment section on individual posts
+Use Node.js 24 and npm. From the repository root, run
 
-### 🎨 UI & User Experience
-- Modern and minimal interface
-- Responsive design
-- Clean typography and spacing
-- Consistent card-based layouts
-- Interactive buttons and hover effects
-- Custom hero carousel
-- Structured navigation
-- Dedicated authentication and content creation pages
-
----
-
-## 🛠️ Tech Stack
-
-### Frontend
-- React.js
-- JavaScript (ES6+)
-- HTML5
-- CSS3
-- Tailwind CSS
-- React Router DOM
-- Axios
-- Lucide React
-
-### Backend
-- Node.js
-- Express.js
-- RESTful APIs
-- JWT Authentication
-- Multer (File Uploads)
-
-### Database
-- MongoDB
-- Mongoose
-
-### Development Tools
-- Git & GitHub
-- Visual Studio Code
-- Postman
-- MongoDB Compass
-- Vite
-
-### Deployment
-- Frontend: Netlify / Vercel
-- Backend: Render
-- Database: MongoDB
-
----
-
-## 📂 Project Structure
-
-```bash
-Blogify/
-│
-├── backend/
-│   ├── config/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── uploads/
-│   ├── .env
-│   └── server.js
-│
-├── frontend/
-│   ├── public/
-│   │
-│   ├── src/
-│   │   ├── api/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── pages/
-│   │   ├── styles/
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   │
-│   ├── index.html
-│   └── package.json
-│
-└── README.md
-```
-
----
-
-## ⚙️ Environment Variables
-
-Create a `.env` file inside the backend directory.
-
-```env
-PORT=5000
-MONGO_URI=mongodb://127.0.0.1:27017/blogify
-JWT_SECRET=your_jwt_secret
-```
-
-Make sure to replace the example JWT secret with a secure, randomly generated value.
-
----
-
-## 🚀 How to Run Locally
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/your-username/blogify.git
-
-cd Blogify
-```
-
-### 2. Backend Setup
-
-```bash
-cd backend
-
-npm install
-```
-
-Configure your `.env` file with your MongoDB connection string and JWT secret.
-
-Start the backend:
-
-```bash
+```sh
+cd "BlogApp/frontend"
+npm ci --legacy-peer-deps
 npm run dev
 ```
 
-### 3. Frontend Setup
+Open the address printed by Vite. Run `npm run build` to produce a production build.
 
-Open another terminal:
+## API setup
 
-```bash
-cd frontend
+In a separate terminal, install the server with Node.js 24 and create a local configuration file.
 
-npm install
-
-npm run dev
+```sh
+cd "BlogApp/backend"
+npm ci --legacy-peer-deps
+cp .env.example .env
+# Configure the values before starting the API
+npm start
 ```
 
-### 4. Open the Application
+Set MONGO_URI to a development database. Use a unique JWT_SECRET and set CLIENT_URL to your frontend origin. The local frontend expects the API on port 5000.
 
-Open the local URL provided by Vite in your browser.
+## Hosting
 
----
+GitHub Actions builds the frontend with the public `API_ORIGIN` repository variable set to [https://blogify-api-bxmx.onrender.com](https://blogify-api-bxmx.onrender.com/api/health). Render serves the API from `BlogApp/backend`. The allowed Pages origin is `https://abdurrah0006.github.io`. Server credentials belong in Render environment settings.
 
-## 📸 Screenshots
+Render’s free service sleeps after 15 minutes without traffic. Allow about a minute for the first request. The frontend shows a connection message with a retry option.
 
-### 📰 Blog Feed
-![Blog Feed](./image/BlogifyFeed.png)
+The hosted portfolio demo uses a temporary MongoDB instance. Use fictional data only. Records and local uploads can disappear when the service sleeps, restarts or redeploys. For persistent records configure MONGO_URI and a unique JWT_SECRET, use npm start and provide external storage for uploads. The render.yaml blueprint describes this persistent-database option.
 
-### 🔐 Login Page
-![Login](./image/Login.png)
+## Implementation notes
 
-### 📝 Registration Page
-![Register](./image/Register.png)
+An upload path returned by the API is relative to that server. The browser needs the API origin to display it on a separate Pages site.
 
-### ✍️ Create Post
-![Create Post](./image/CreatePost.png)
+I learned to test the whole publishing cycle with a new session so cached content cannot hide a broken image path.
 
-### 📖 Individual Blog Page
-![Blog Post](./image/BlogifyPost.png)
+## More screenshots
 
-### 👤 User Profile
-![Profile](./image/BlogifyProfile.png)
+![Blogify view 2](screenshots/view-1.webp)
 
----
+![Blogify view 3](screenshots/view-2.webp)
 
-## 🔮 Future Improvements
+## Deployment
 
-- Rich text editor for better article formatting
-- Cloudinary integration for optimized image uploads
-- Like and bookmark functionality
-- User follow and follower system
-- Real-time notifications
-- Advanced blog recommendations
-- Author search and discovery
-- Draft management and autosave
-- Reading history
-- Dark mode
-- Improved mobile experience
-- Admin dashboard and content moderation
-
----
-
-## 🧠 What I Learned
-
-Through developing Blogify, I gained practical experience in:
-
-- Building full-stack applications using the MERN stack
-- Designing and implementing RESTful APIs
-- Implementing JWT-based authentication and authorization
-- Managing application state using React Context
-- Connecting React frontend with Express backend
-- Working with MongoDB and Mongoose
-- Implementing CRUD operations for blog posts
-- Handling image uploads with Multer
-- Implementing search, filtering, and pagination
-- Building reusable React components
-- Managing protected routes and user permissions
-- Creating responsive layouts using CSS and Tailwind CSS
-- Debugging frontend and backend integration issues
-
----
-
-## 📬 Contact
-
-If you like this project or would like to collaborate:
-
-- **GitHub:** https://github.com/abdurrah0006
-- **LinkedIn:** https://www.linkedin.com/in/abdurrah0006
-- **Portfolio:** https://abdurrah0006.github.io
-
----
-
-## ⭐ Show Your Support
-
-If you find this project interesting, consider giving the repository a ⭐ on GitHub!
-
-Built with passion for development, creativity, and storytelling.
+The Pages workflow publishes from `main`. [View the workflow](.github/workflows/pages.yml).
