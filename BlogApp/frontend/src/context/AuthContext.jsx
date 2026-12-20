@@ -5,17 +5,17 @@ import { AuthContext } from "./auth";
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   // True while we verify a saved token, so protected pages don't bounce to /login on refresh.
-  const [loading, setLoading] = useState(() => Boolean(localStorage.getItem("token")));
+  const [loading, setLoading] = useState(() => Boolean(localStorage.getItem("blogify.token")));
 
   useEffect(() => {
-    if (!localStorage.getItem("token")) return undefined;
+    if (!localStorage.getItem("blogify.token")) return undefined;
     let active = true;
 
     API.get("/auth/me")
       .then(({ data }) => active && setUser(data))
       .catch((error) => {
         // Only forget the token when the server rejects it, not when it's merely offline.
-        if (error.response?.status === 401) localStorage.removeItem("token");
+        if (error.response?.status === 401) localStorage.removeItem("blogify.token");
       })
       .finally(() => active && setLoading(false));
 
@@ -27,7 +27,7 @@ export function AuthProvider({ children }) {
   const authenticate = useCallback(async (path, body) => {
     const { data } = await API.post(path, body);
     const { token, ...profile } = data;
-    localStorage.setItem("token", token);
+    localStorage.setItem("blogify.token", token);
     setUser(profile);
   }, []);
 
@@ -35,7 +35,7 @@ export function AuthProvider({ children }) {
   const register = useCallback((details) => authenticate("/auth/register", details), [authenticate]);
 
   const logout = useCallback(() => {
-    localStorage.removeItem("token");
+    localStorage.removeItem("blogify.token");
     setUser(null);
   }, []);
 

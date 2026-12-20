@@ -27,6 +27,7 @@ app.use(
 app.use(express.json({ limit: "1mb" }));
 app.use("/uploads", express.static(path.join(process.cwd(), "uploads"), { maxAge: "7d" }));
 
+app.get("/api/health", (_req, res) => res.json({status: "ok"}));
 app.get("/", (req, res) => res.json({ status: "ok", app: "Blogify API" }));
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
